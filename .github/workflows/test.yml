@@ -1,0 +1,12 @@
+name: test
+on: [push, workflow_dispatch]
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo build --release
+      - run: .\target\release\rustboost.exe status
+      - run: .\target\release\rustboost.exe clean
+      - run: .\target\release\rustboost.exe apply
+      - run: .\target\release\rustboost.exe revert
